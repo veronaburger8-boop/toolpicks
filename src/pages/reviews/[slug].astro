@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const reviews = await getCollection('reviews');
+  return reviews.map((review) => ({
+    params: { slug: review.slug },
+    props: { review },
+  }));
+}
+
+const { review } = Astro.props;
+const { Content } = await review.render();
+---
+
+<BaseLayout title={review.data.title} description={review.data.description}>
+  <article class="max-w-3xl mx-auto px-4 py-16">
+    <header>
+      <p class="text-sm text-primary-600 font-medium">Review</p>
+      <h1 class="mt-2 text-3xl font-bold">{review.data.title}</h1>
+      {review.data.updated && (
+        <p class="mt-2 text-slate-500 text-sm">Updated {review.data.updated}</p>
+      )}
+    </header>
+    <div class="prose-custom mt-8">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

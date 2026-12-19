@@ -1,0 +1,59 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Practical picks for online learning tools, courses, and platforms." } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <title>{title} | ToolPicks</title>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <header class="border-b border-slate-200 bg-white sticky top-0 z-10">
+      <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+        <a href="/" class="text-xl font-bold text-primary-700 tracking-tight">
+          ToolPicks
+        </a>
+        <nav class="flex gap-6 text-sm font-medium">
+          <a href="/categories/online-courses" class="text-slate-600 hover:text-primary-600">Courses</a>
+          <a href="/categories/ai-learning-tools" class="text-slate-600 hover:text-primary-600">AI Tools</a>
+          <a href="/categories/course-platforms" class="text-slate-600 hover:text-primary-600">Platforms</a>
+          <a href="/about" class="text-slate-600 hover:text-primary-600">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="border-t border-slate-200 mt-16 py-10 text-sm text-slate-500">
+      <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row justify-between gap-4">
+        <div>
+          <p class="font-medium text-slate-700">ToolPicks</p>
+          <p class="mt-1">Practical online learning tools & platforms.</p>
+        </div>
+        <div class="flex gap-6">
+          <a href="/disclosure" class="hover:text-primary-600">Disclosure</a>
+          <a href="/about" class="hover:text-primary-600">About</a>
+        </div>
+      </div>
+      <div class="max-w-5xl mx-auto px-4 mt-6 text-xs">
+        © {new Date().getFullYear()} ToolPicks. All rights reserved.
+      </div>
+    </footer>
+  </body>
+</html>

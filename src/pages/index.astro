@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Practical Online Learning Tools & Platforms" description="Honest picks for the best online courses, AI learning tools, and course platforms. Updated regularly.">
+  <section class="bg-gradient-to-b from-primary-50 to-white">
+    <div class="max-w-5xl mx-auto px-4 py-20 text-center">
+      <h1 class="text-4xl sm:text-5xl font-bold text-slate-900 leading-tight">
+        Practical picks for<br />online learning
+      </h1>
+      <p class="mt-5 text-lg text-slate-600 max-w-2xl mx-auto">
+        Clear, up-to-date recommendations for courses, AI tools, and platforms that actually help people learn.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="/categories/ai-learning-tools" class="btn-primary">AI Learning Tools</a>
+        <a href="/categories/online-courses" class="btn-secondary">Online Courses</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-5xl mx-auto px-4 py-16">
+    <h2 class="text-2xl font-semibold mb-8">Popular categories</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <a href="/categories/ai-learning-tools" class="block p-6 rounded-xl border border-slate-200 hover:border-primary-300 hover:shadow-sm transition">
+        <h3 class="font-semibold text-lg">AI Learning Tools</h3>
+        <p class="mt-2 text-sm text-slate-600">Tutors, study assistants, and AI-powered learning platforms.</p>
+      </a>
+      <a href="/categories/online-courses" class="block p-6 rounded-xl border border-slate-200 hover:border-primary-300 hover:shadow-sm transition">
+        <h3 class="font-semibold text-lg">Online Courses</h3>
+        <p class="mt-2 text-sm text-slate-600">Coursera, Udemy, Skillshare and other course marketplaces.</p>
+      </a>
+      <a href="/categories/course-platforms" class="block p-6 rounded-xl border border-slate-200 hover:border-primary-300 hover:shadow-sm transition">
+        <h3 class="font-semibold text-lg">Course Platforms</h3>
+        <p class="mt-2 text-sm text-slate-600">Tools for creating and selling your own courses.</p>
+      </a>
+    </div>
+  </section>
+</BaseLayout>

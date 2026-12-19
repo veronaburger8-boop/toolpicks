@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const comparisons = await getCollection('comparisons');
+  return comparisons.map((comparison) => ({
+    params: { slug: comparison.slug },
+    props: { comparison },
+  }));
+}
+
+const { comparison } = Astro.props;
+const { Content } = await comparison.render();
+---
+
+<BaseLayout title={comparison.data.title} description={comparison.data.description}>
+  <article class="max-w-3xl mx-auto px-4 py-16">
+    <header>
+      <p class="text-sm text-primary-600 font-medium">Comparison</p>
+      <h1 class="mt-2 text-3xl font-bold">{comparison.data.title}</h1>
+    </header>
+    <div class="prose-custom mt-8">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
